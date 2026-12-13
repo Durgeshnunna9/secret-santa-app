@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import BackToHome from '../components/BackToHome'
 
 function Register() {
   const [fullName, setFullName] = useState('')
@@ -17,11 +18,11 @@ function Register() {
     setLoading(true)
 
     const { error } = await supabase.auth.signUp({
-      email,
+      email: email.trim(),
       password,
       options: {
         data: {
-          full_name: fullName,
+          full_name: fullName.trim(),
         },
       emailRedirectTo: `${window.location.origin}/email-confirmed`,
       },
@@ -42,9 +43,7 @@ function Register() {
   return (
     <div className="app">
       <main className="auth-container">
-        <Link to="/" className="back-link">
-          ← Back to home
-        </Link>
+        <BackToHome />
 
         <div className="auth-card">
           <h1>Join the celebration!</h1>

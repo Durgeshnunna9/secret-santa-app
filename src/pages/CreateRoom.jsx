@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import BackToDashboard from '../components/BackToDashboard'
 
 function generateRoomCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -122,9 +123,7 @@ function CreateRoom() {
   return (
     <div className="app">
       <main className="dashboard-page">
-        <Link to="/dashboard" className="back-link">
-          ← Back to Dashboard
-        </Link>
+        <BackToDashboard />
 
         <div className="auth-card" style={{ maxWidth: '640px', margin: '1rem auto' }}>
           <h1>Create a Secret Santa Room</h1>

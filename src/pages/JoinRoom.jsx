@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import BackToDashboard from '../components/BackToDashboard'
 
 function JoinRoom() {
   const navigate = useNavigate()
@@ -30,9 +31,7 @@ function JoinRoom() {
   return (
     <div className="app">
       <main className="auth-container">
-        <Link to="/dashboard" className="back-link">
-          ← Back to Dashboard
-        </Link>
+        <BackToDashboard />
 
         <div className="auth-card">
           <h1>Join a Secret Santa Room</h1>
