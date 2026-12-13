@@ -1,0 +1,39 @@
+:root {
+  --bg-snow: #fffaf5;        /* Warm cream/snow background */
+  --bg-card: #ffffff;        /* Crisp card surface */
+  --santa-red: #b91c1c;      /* Deep festive crimson for primary actions & accents */
+  --santa-red-dark: #991b1b; /* Darker crimson for hover states */
+  --pine-green: #14532d;     /* Evergreen for secondary actions & festive accents */
+  --gold-accent: #d97706;    /* Warm candlelight gold for highlights & borders */
+  --text-dark: #1c1917;      /* Warm charcoal text */
+  --text-muted: #57534e;     /* Secondary descriptions */
+  --border-warm: #e7e5e4;    /* Soft warm border */
+}
+
+/* Apply consistent sizing across all elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove browser default spacing */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Set the base font and festive background */
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-snow);
+  background-image: radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-dark);
+}
+
+/* Remove default button font differences */
+button {
+  font-family: inherit;
+}
