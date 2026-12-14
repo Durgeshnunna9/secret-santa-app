@@ -5,7 +5,7 @@ import {
   prevBgmTrack,
   subscribeBgmState,
   toggleBgmPlayPause,
-} from '../utils/santaAudio'
+} from '../utils/SantaAudio'
 
 export default function WinterMusicBar({ floating = false }) {
   const [bgmState, setBgmState] = useState({

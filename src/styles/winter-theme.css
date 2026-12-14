@@ -11,39 +11,51 @@
 
 .winter-snowflake {
   position: absolute;
-  top: -24px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 30% 30%,
-    #ffffff 0%,
-    #e0f2fe 60%,
-    #7dd3fc 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.22),
-    0 0 8px rgba(255, 255, 255, 0.95);
+  top: -32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a5f3fc;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.25))
+    drop-shadow(0 0 5px rgba(186, 230, 253, 0.75));
   will-change: transform;
-  animation-name: snowDriftFall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  animation-name: snowFallLinear, snowSwayEase;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
 }
 
-@keyframes snowDriftFall {
+.winter-snowflake-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: center;
+  animation: snowCrystalSpin linear infinite;
+}
+
+@keyframes snowCrystalSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--spin-end, 360deg));
+  }
+}
+@keyframes snowFallLinear {
   0% {
-    transform: translate3d(0px, -24px, 0);
-  }
-  25% {
-    transform: translate3d(var(--sway, 18px), 27vh, 0);
-  }
-  50% {
-    transform: translate3d(calc(var(--sway, 18px) * -0.75), 55vh, 0);
-  }
-  75% {
-    transform: translate3d(calc(var(--sway, 18px) * 0.6), 83vh, 0);
+    transform: translateY(-32px);
   }
   100% {
-    transform: translate3d(0px, 108vh, 0);
+    transform: translateY(108vh);
+  }
+}
+
+@keyframes snowSwayEase {
+  0%,
+  100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: var(--sway, 24px);
   }
 }
 
@@ -618,28 +630,6 @@
    5. Reduced Motion Accessibility
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .winter-snowflake,
-  .xmas-bulb-unit,
-  .xmas-bulb-glass,
-  .santa-side-svg,
-  .santa-unwrapped-name,
-  .santa-unwrap-ribbon {
-    animation: none;
-  }
-
-  .winter-snowflake {
-    display: none;
-  }
-
-  .santa-unwrapped-name {
-    clip-path: none;
-  }
-
-  .santa-unwrap-ribbon {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
   .xmas-bulb-unit,
   .xmas-bulb-glass,
   .santa-side-svg,
@@ -661,31 +651,74 @@
    Festive Winter Atmosphere for Auth, Dashboard & Inner Pages
    ========================================================================== */
 .app:not(.home-landing-page) {
+  --page-bg-image: url('/images/santa-2.jpg');
   position: relative;
   min-height: 100vh;
   background-color: #182229;
   background-image:
     linear-gradient(
-      160deg,
-      rgba(244, 248, 251, 0.86) 0%,
-      rgba(232, 241, 247, 0.82) 52%,
-      rgba(220, 233, 236, 0.86) 100%
+      95deg,
+      rgba(244, 248, 251, 0.14) 0%,
+      rgba(244, 248, 251, 0.28) 34%,
+      rgba(232, 241, 247, 0.52) 56%,
+      rgba(220, 233, 236, 0.62) 100%
     ),
     radial-gradient(
       circle at 85% 18%,
-      rgba(184, 132, 46, 0.2),
+      rgba(184, 132, 46, 0.14),
       transparent 42%
     ),
     radial-gradient(
       circle at 12% 85%,
-      rgba(166, 38, 57, 0.16),
+      rgba(166, 38, 57, 0.12),
       transparent 45%
     ),
-    url('/images/hero-santa.jpg');
+    var(--page-bg-image);
   background-size: cover;
-  background-position: 78% 20%;
+  background-position: 22% 20%;
   background-repeat: no-repeat;
   background-attachment: fixed;
+}
+
+.app.page-login {
+  --page-bg-image: url('/public/images/santa-3.jpg');
+  background-position: 2% 50%;
+  
+}
+
+.app.page-register {
+  --page-bg-image: url('/public/images/santa-3.jpg');
+  background-position: 2% 50%;
+}
+
+.app.page-forgot-password,
+.app.page-reset-password,
+.app.page-email-confirmed {
+  --page-bg-image: url('/public/images/santa-5.jpg');
+}
+
+.app.page-create-room {
+  --page-bg-image: url('/public/images/santa-2.jpg');
+}
+
+.app.page-join-room {
+  --page-bg-image: url('/public/images/santa-2.jpg');
+}
+
+.app.page-dashboard {
+  --page-bg-image: url('/public/images/santa-5.jpg');
+  background-position: center;
+}
+
+.app.page-room-detail {
+  --page-bg-image: url('/public/images/santa-2.jpg');
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+  .app:not(.home-landing-page) {
+    background-attachment: scroll;
+  }
 }
 
 /* Give auth & inner cards rich festive depth over the frosted winter backdrop */
@@ -742,3 +775,4 @@
     background-attachment: scroll;
   }
 }
+

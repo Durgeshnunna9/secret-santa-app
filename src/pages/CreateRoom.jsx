@@ -121,12 +121,13 @@ function CreateRoom() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-create-room">
       <main className="dashboard-page">
-        <BackToDashboard />
+        
 
         <div className="auth-card" style={{ maxWidth: '640px', margin: '1rem auto' }}>
-          <h1>Create a Secret Santa Room</h1>
+          <BackToDashboard />
+          <h1 style={{marginTop:"30px"}}>Create a Secret Santa Room</h1>
           <p className="description">
             Set the rules, budget, and wishlist questions for your group.
           </p>

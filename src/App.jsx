@@ -19,17 +19,11 @@ import TwinkleLights from './components/TwinkleLights'
 function Home() {
   return (
     <div className="app home-landing-page">
-      <TwinkleLights count={18} />
+      <TwinkleLights count={23} />
 
-      <nav className="navbar">
+      <header className="landing-brand-header">
         <h2 className="logo">🎅 Secret Santa</h2>
-
-        <Link to="/login">
-          <button type="button" className="login-button">
-            Login
-          </button>
-        </Link>
-      </nav>
+      </header>
 
       <main className="hero-section">
         <div className="hero-landing-grid">
@@ -69,7 +63,7 @@ function AppShell({ children }) {
   return (
     <div className="app">
       <SnowfallOverlay count={65} />
-      <TwinkleLights count={20} />
+      {/* <TwinkleLights count={20} /> */}
       {children}
       <WinterMusicBar floating />
     </div>

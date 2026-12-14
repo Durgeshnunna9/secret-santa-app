@@ -41,11 +41,12 @@ function Register() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-register">
       <main className="auth-container">
-        <BackToHome />
 
         <div className="auth-card">
+          <Link className="back-link" to="/">← Back to Home</Link>
+          
           <h1>Join the celebration!</h1>
 
           <p className="description">

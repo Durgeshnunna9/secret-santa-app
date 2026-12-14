@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 function EmailConfirmed() {
   return (
-    <div className="app">
+    <div className="app page-email-confirmed">
       <main className="auth-container">
         <div className="auth-card" style={{ textAlign: 'center' }}>
           <p className="eyebrow" style={{ marginBottom: '0.5rem' }}>

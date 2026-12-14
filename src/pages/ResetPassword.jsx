@@ -99,13 +99,14 @@ function ResetPassword() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-reset-password">
       <main className="auth-container">
-        <Link to="/login" className="back-link">
-          ← Back to Login
-        </Link>
+        
 
         <div className="auth-card">
+          <Link to="/login" className="back-link">
+            ← Back to Login
+          </Link>
           <h1>Set a New Password</h1>
           <p className="description">
             Choose a strong new password for your Secret Santa account.

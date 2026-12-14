@@ -29,12 +29,12 @@ function JoinRoom() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-join-room">
       <main className="auth-container">
-        <BackToDashboard />
 
         <div className="auth-card">
-          <h1>Join a Secret Santa Room</h1>
+          <BackToDashboard />
+          <h1 style={{marginTop:"30px"}}>Join a Secret Santa Room</h1>
           <p className="description">
             Enter the room code shared by your organizer to step inside.
           </p>

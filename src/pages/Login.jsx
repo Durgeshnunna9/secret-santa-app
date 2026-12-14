@@ -34,7 +34,7 @@ function Login() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-login">
       <main className="auth-container">
         
 

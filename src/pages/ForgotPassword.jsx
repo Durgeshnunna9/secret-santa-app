@@ -31,13 +31,14 @@ function ForgotPassword() {
   }
 
   return (
-    <div className="app">
+    <div className="app page-forgot-password">
       <main className="auth-container">
-        <Link to="/login" className="back-link">
-          ← Back to Login
-        </Link>
+        
 
         <div className="auth-card">
+          <Link to="/login" className="back-link">
+            ← Back to Login
+          </Link>
           <h1>Forgot Password</h1>
           <p className="description">
             Enter your account email and we&apos;ll send you a link to set a new

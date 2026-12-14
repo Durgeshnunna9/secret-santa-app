@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, px } from 'framer-motion'
 import { supabase } from '../lib/supabaseClient'
 import GumballMachine3D from '../components/GumballMachine3D'
 import BackToDashboard from '../components/BackToDashboard'
@@ -338,8 +338,8 @@ function RoomDetail() {
   )
 
   return (
-    <main className="dashboard-page">
-      <BackToDashboard />
+    <main className="dashboard-page page-room-detail">
+      
 
       <motion.header
         className="dashboard-header"
@@ -348,8 +348,11 @@ function RoomDetail() {
         animate={{ opacity: 1, y: 0 }}
         transition={cardTransition}
       >
+        
         <div>
-          <h1>{room.room_name}</h1>
+          <BackToDashboard />
+          
+          <h1 style={{marginTop:'50px'}}>{room.room_name}</h1>
           <p>
             <strong>Invite Code:</strong> {room.room_code} &bull;{' '}
             <strong>Status:</strong>{' '}

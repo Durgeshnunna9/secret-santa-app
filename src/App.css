@@ -149,7 +149,7 @@ body {
   border: 1px solid rgba(184, 132, 46, 0.28);
   padding: 7px 16px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -189,7 +189,7 @@ body {
 .btn-primary,
 .secondary-button,
 .btn-secondary {
-  padding: 13px 24px;
+  padding: 10px 24px;
   border-radius: 14px;
   font-size: 15px;
   font-weight: 600;
@@ -1138,5 +1138,95 @@ body {
     left: 0.85rem;
     width: auto;
     max-height: 55%;
+  }
+}
+
+.landing-brand-header {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 24px clamp(20px, 5vw, 56px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.landing-brand-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(3.5rem, 2.4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #14362b;
+  /* Smooth 2px white sticker outline around the letters */
+  text-shadow:
+    -2px -2px 0 #ffffff,
+     0px -2px 0 #ffffff,
+     2px -2px 0 #ffffff,
+    -2px  0px 0 #ffffff,
+     2px  0px 0 #ffffff,
+    -2px  2px 0 #ffffff,
+     0px  2px 0 #ffffff,
+     2px  2px 0 #ffffff,
+     0px  3px 10px rgba(15, 23, 42, 0.22);
+  /* Crisp white outline around the Santa emoji/logo icon */
+  filter: drop-shadow(0 0 1.5px #ffffff)
+    drop-shadow(0 0 1.5px #ffffff);
+}
+
+.home-landing-page .hero-section {
+  min-height: calc(100vh - 76px);
+  padding: 24px clamp(20px, 5vw, 56px) 48px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-landing-grid {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .hero-landing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-landing-page .hero-section {
+    min-height: auto;
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .landing-brand-header .logo {
+    font-size: clamp(2.5rem, 2.4vw, 2.25rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .landing-brand-header {
+    padding-top: 18px;
+  }
+
+  .home-landing-page .hero-section .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    width: 100%;
+  }
+  .landing-brand-header .logo {
+    font-size: clamp(2.5rem, 2.4vw, 2.25rem);
+    margin-top: 20px;
   }
 }

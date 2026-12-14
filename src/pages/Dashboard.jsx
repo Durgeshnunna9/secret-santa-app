@@ -65,7 +65,7 @@ function Dashboard() {
   }
 
   return (
-    <main className="dashboard-page">
+    <main className="dashboard-page page-dashboard">
       <header className="dashboard-header">
         <div>
           <h1>
