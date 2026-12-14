@@ -2,7 +2,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer, OrbitControls, useGLTF } from '@react-three/drei'
-import { playDispenseRollSound, playHoHoHoSound } from '../utils/SantaAudio.js'
+import { playDispenseRollSound, playHoHoHoSound } from '../utils/santaAudio.js'
 
 const MODEL_PATH = '/models/gumball_machine_2.glb'
 const MODEL_ZOOM = 18
