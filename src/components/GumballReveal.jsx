@@ -1,44 +1,77 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
+const ballColors = [
+  { name: 'Purple', value: '#9B59B6' },
+  { name: 'Blue', value: '#3498DB' },
+  { name: 'Orange', value: '#F39C12' },
+  { name: 'Pink', value: '#E84393' },
+  { name: 'Cyan', value: '#00B8D9' },
+]
+
 export default function GumballReveal({
   recipientName,
   wishlistItems,
-  onFirstReveal, // Only called when revealing for the very first time
+  onFirstReveal,
+  incomingBallColor,
 }) {
-  const [phase, setPhase] = useState('idle') // 'idle' | 'shaking' | 'revealed'
+  const [phase, setPhase] = useState('idle')
   const [hasRevealedOnce, setHasRevealedOnce] = useState(Boolean(recipientName))
   const [replayKey, setReplayKey] = useState(0)
+  const [ballColor, setBallColor] = useState(ballColors[0].value)
+
+  function getDifferentColor() {
+    const availableColors = ballColors.filter(
+      (color) => color.value !== incomingBallColor
+    )
+
+    const selected =
+      availableColors[Math.floor(Math.random() * availableColors.length)]
+
+    return selected.value
+  }
 
   async function handleFirstReveal() {
     if (phase !== 'idle' || hasRevealedOnce) return
 
-    setPhase('shaking')
+    setPhase('loading')
 
-    if (onFirstReveal) {
-      await onFirstReveal()
+    try {
+      if (onFirstReveal) {
+        await onFirstReveal()
+      }
+
+      setBallColor(getDifferentColor())
+      setPhase('shaking')
+    } catch (error) {
+      setPhase('idle')
     }
-
-    setTimeout(() => {
-      setHasRevealedOnce(true)
-      setPhase('revealed')
-    }, 850)
   }
 
   function handleReplayVisual() {
-    if (phase === 'shaking' || !hasRevealedOnce) return
+    if (phase !== 'idle' || !hasRevealedOnce) return
 
-    // Purely visual: shakes and drops the capsule again without touching assignment data
     setReplayKey((prev) => prev + 1)
+    setBallColor(getDifferentColor())
     setPhase('shaking')
+  }
 
-    setTimeout(() => {
+  function handleMachineAnimationComplete() {
+    if (phase === 'shaking') {
+      setPhase('dropping')
+    }
+  }
+
+  function handleBallAnimationComplete() {
+    if (phase === 'dropping') {
+      setHasRevealedOnce(true)
       setPhase('revealed')
-    }, 850)
+    }
   }
 
   return (
     <div className="gumball-stage">
+
       <motion.div
         key={`machine-${replayKey}`}
         className="gumball-machine"
@@ -51,6 +84,7 @@ export default function GumballReveal({
             : { x: 0, rotate: 0 }
         }
         transition={{ duration: 0.75, ease: 'easeInOut' }}
+        onAnimationComplete={handleMachineAnimationComplete}
       >
         <div className="gumball-globe">
           <span className="gumball red" />
@@ -65,51 +99,73 @@ export default function GumballReveal({
             onClick={handleFirstReveal}
             disabled={phase !== 'idle'}
           >
-            {phase === 'shaking' ? 'Revealing...' : 'Become a Secret Santa'}
+            {phase === 'loading'
+              ? 'Preparing your draw...'
+              : phase === 'shaking' || phase === 'dropping'
+                ? 'Revealing...'
+                : 'Become a Secret Santa'}
           </button>
         ) : (
           <button
             type="button"
             className="secondary-replay-button"
             onClick={handleReplayVisual}
-            disabled={phase === 'shaking'}
+            disabled={phase !== 'idle'}
           >
-            {phase === 'shaking' ? 'Replaying...' : '↻ Replay Animation'}
+            {phase !== 'idle' ? 'Replaying...' : '↻ Replay Animation'}
           </button>
         )}
       </motion.div>
 
-      <AnimatePresence mode="wait">
-        {phase !== 'idle' && (
+      <AnimatePresence>
+        {(phase === 'dropping' || phase === 'revealed') && (
           <motion.div
-            key={`capsule-${replayKey}-${phase}`}
+            key={`ball-${replayKey}`}
             className="dropped-capsule"
-            initial={{ y: -80, scale: 0.65, opacity: 0 }}
-            animate={{ y: 0, scale: 1, opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+            initial={{ y: -120, opacity: 0, scale: 0.65 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            transition={{
+              duration: 0.7,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            onAnimationComplete={handleBallAnimationComplete}
+            style={{
+              width: 54,
+              height: 54,
+              borderRadius: '50%',
+              background: `radial-gradient(circle at 30% 25%, white, ${ballColor} 40%, ${ballColor} 75%)`,
+              boxShadow: `0 5px 18px ${ballColor}66`,
+              margin: '1.5rem auto',
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {phase === 'revealed' && (
+          <motion.div
+            key={`reveal-card-${replayKey}`}
+            className="match-reveal-card"
+            initial={{ opacity: 0, y: 20, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.4 }}
           >
-            {phase === 'revealed' && recipientName && (
-              <motion.div
-                className="match-reveal-card"
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.25 }}
-              >
-                <p className="eyebrow">YOUR SECRET SANTA MATCH</p>
-                <h2>{recipientName}</h2>
-                {wishlistItems?.length > 0 && (
-                  <ul>
-                    {wishlistItems.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
+            <p className="eyebrow">YOUR SECRET SANTA MATCH</p>
+
+            <h2>{recipientName}</h2>
+
+            {wishlistItems?.length > 0 && (
+              <ul>
+                {wishlistItems.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
             )}
           </motion.div>
         )}
       </AnimatePresence>
+
     </div>
   )
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { AnimatePresence, motion, px } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { supabase } from '../lib/supabaseClient'
 import GumballMachine3D from '../components/GumballMachine3D'
 import BackToDashboard from '../components/BackToDashboard'
@@ -20,6 +20,8 @@ function RoomDetail() {
   const [hasSubmittedWishlist, setHasSubmittedWishlist] = useState(false)
   const [isWishlistCollapsed, setIsWishlistCollapsed] = useState(false)
 
+  const [incomingBallTick, setIncomingBallTick] = useState(0)
+  
   // Pop-up modal draft state for editing answers
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
   const [draftAnswers, setDraftAnswers] = useState({})
@@ -222,6 +224,7 @@ function RoomDetail() {
       setErrorMessage(error.message)
       return
     }
+    setIncomingBallTick((tick) => tick + 1)
 
     setHasSubmittedWishlist(true)
     setIsWishlistCollapsed(true)
@@ -247,6 +250,8 @@ function RoomDetail() {
       setErrorMessage(error.message)
       return
     }
+
+    setIncomingBallTick((tick) => tick + 1)
 
     setAnswers({ ...draftAnswers })
     setHasSubmittedWishlist(true)
@@ -470,6 +475,7 @@ function RoomDetail() {
                 assignmentData={assignmentData}
                 revealing={revealing}
                 onReveal={handleRevealAssignment}
+                incomingBallTick={incomingBallTick}
               />
             ) : (
               <section className="room-card" style={{ marginBottom: '1.5rem' }}>
